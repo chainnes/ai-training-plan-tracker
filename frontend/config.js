@@ -1,0 +1,1 @@
+window.TRAINING_API_BASE = window.TRAINING_API_BASE || "";
