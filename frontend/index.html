@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <title>Trail Desk · AI Training Plan Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231f4d3a'/><path d='M12 44 L26 22 L34 34 L42 18 L54 44 Z' fill='%23e7c27d'/></svg>" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI Training Plan Tracker</p>
+          <h1>Trail Desk</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+        </div>
+      </header>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-btn is-active" data-view="today" type="button">Today</button>
+        <button class="nav-btn" data-view="week" type="button">Week</button>
+        <button class="nav-btn" data-view="plans" type="button">Plans</button>
+        <button class="nav-btn" data-view="checkin" type="button">Check-in</button>
+        <button class="nav-btn" data-view="coach" type="button">Coach</button>
+        <button class="nav-btn" data-view="settings" type="button">Settings</button>
+      </nav>
+
+      <main id="main">
+        <p id="banner" class="banner hidden" role="status"></p>
+
+        <section id="view-today" class="view is-active" aria-labelledby="today-heading">
+          <div class="hero card">
+            <div>
+              <p class="eyebrow" id="today-date">Today</p>
+              <h2 id="today-heading">Loading your session…</h2>
+              <p id="today-copy" class="muted"></p>
+            </div>
+            <div class="stat-pills" id="today-pills"></div>
+          </div>
+
+          <div class="grid two">
+            <article class="card">
+              <h3>Readiness</h3>
+              <p class="score" id="readiness-score">—</p>
+              <p class="muted" id="readiness-copy">Log a check-in to adapt the plan. The score blends sleep, energy, soreness, and fatigue.</p>
+              <button class="btn" data-view-jump="checkin" type="button">Open check-in</button>
+            </article>
+            <article class="card">
+              <h3>This week</h3>
+              <div class="meter"><span id="week-meter"></span></div>
+              <p class="muted" id="week-stats-copy"></p>
+              <button class="btn secondary" id="adapt-now" type="button">Adapt upcoming workouts</button>
+            </article>
+          </div>
+
+          <article class="card" id="today-workout-card">
+            <h3>Today’s workout</h3>
+            <div id="today-workout"></div>
+          </article>
+
+          <article class="card">
+            <h3>Recent coach adjustments</h3>
+            <ul class="plain-list" id="adaptation-list"></ul>
+          </article>
+        </section>
+
+        <section id="view-week" class="view" aria-labelledby="week-heading">
+          <div class="section-head">
+            <h2 id="week-heading">Weekly schedule</h2>
+            <p class="muted" id="week-range"></p>
+          </div>
+          <div class="week-grid" id="week-grid"></div>
+        </section>
+
+        <section id="view-plans" class="view" aria-labelledby="plans-heading">
+          <div class="section-head">
+            <h2 id="plans-heading">Training plans</h2>
+            <p class="muted">Sample plans are preloaded so you can explore immediately.</p>
+          </div>
+          <div class="stack" id="plans-list"></div>
+          <article class="card">
+            <h3>Completion log</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Workout</th>
+                    <th>Duration</th>
+                    <th>RPE</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-checkin" class="view" aria-labelledby="checkin-heading">
+          <div class="section-head">
+            <h2 id="checkin-heading">Readiness check-in</h2>
+            <p class="muted">Soreness and fatigue can ease or swap upcoming sessions.</p>
+          </div>
+          <form class="card form" id="checkin-form">
+            <label>Sleep hours
+              <input name="sleep_hours" type="number" min="0" max="16" step="0.1" value="7.0" required />
+            </label>
+            <label>Sleep quality (1–5)
+              <input name="sleep_quality" type="range" min="1" max="5" value="3" />
+              <span class="range-value" data-for="sleep_quality">3</span>
+            </label>
+            <label>Soreness (0–10)
+              <input name="soreness" type="range" min="0" max="10" value="3" />
+              <span class="range-value" data-for="soreness">3</span>
+            </label>
+            <label>Fatigue (0–10)
+              <input name="fatigue" type="range" min="0" max="10" value="3" />
+              <span class="range-value" data-for="fatigue">3</span>
+            </label>
+            <label>Energy (0–10)
+              <input name="energy" type="range" min="0" max="10" value="7" />
+              <span class="range-value" data-for="energy">7</span>
+            </label>
+            <label>Mood (1–10)
+              <input name="mood" type="range" min="1" max="10" value="7" />
+              <span class="range-value" data-for="mood">7</span>
+            </label>
+            <label>Notes
+              <textarea name="notes" rows="3" placeholder="How do your legs, breathing, and motivation feel?"></textarea>
+            </label>
+            <button class="btn" type="submit">Save check-in and adapt plan</button>
+          </form>
+          <article class="card">
+            <h3>Recent check-ins</h3>
+            <ul class="plain-list" id="checkin-list"></ul>
+          </article>
+        </section>
+
+        <section id="view-coach" class="view" aria-labelledby="coach-heading">
+          <div class="section-head">
+            <h2 id="coach-heading">Coach assistant</h2>
+            <p class="muted" id="coach-mode-copy">Offline rule-based coach is ready.</p>
+          </div>
+          <div class="card chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="composer" id="coach-form">
+            <label class="sr-only" for="coach-input">Message the coach</label>
+            <input id="coach-input" name="message" type="text" maxlength="2000" placeholder="Ask about today, soreness, or a missed session" required />
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <div class="chip-row">
+            <button class="chip" type="button" data-prompt="What should I do today?">Today’s session</button>
+            <button class="chip" type="button" data-prompt="I am sore after the last hike. Should I still train?">I’m sore</button>
+            <button class="chip" type="button" data-prompt="I missed a session this week. How should the plan change?">Missed session</button>
+            <button class="chip" type="button" data-prompt="Show me this week's schedule.">Week overview</button>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view" aria-labelledby="settings-heading">
+          <div class="section-head">
+            <h2 id="settings-heading">Settings</h2>
+            <p class="muted">The coach works offline. Add a local LLM or API key only if you want generated replies.</p>
+          </div>
+          <form class="card form" id="settings-form">
+            <label>LLM base URL
+              <input name="llm_base_url" type="url" placeholder="https://api.openai.com/v1 or http://127.0.0.1:11434/v1" />
+            </label>
+            <label>Model
+              <input name="llm_model" type="text" placeholder="gpt-4o-mini or llama3.2" />
+            </label>
+            <label>API key
+              <input name="llm_api_key" type="password" autocomplete="off" placeholder="Leave blank to keep the current key" />
+            </label>
+            <p class="muted" id="settings-status"></p>
+            <div class="row">
+              <button class="btn" type="submit">Save coach settings</button>
+              <button class="btn secondary" id="clear-key" type="button">Clear API key</button>
+            </div>
+          </form>
+          <article class="card">
+            <h3>Sample data</h3>
+            <p class="muted">Reload the synthetic mountain-prep and 10K plans, logs, and check-ins.</p>
+            <button class="btn secondary" id="reset-data" type="button">Reset sample data</button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="log-dialog">
+      <form method="dialog" class="form" id="log-form">
+        <h3>Log workout</h3>
+        <p class="muted" id="log-title"></p>
+        <input type="hidden" name="workout_id" />
+        <label>Duration (minutes)
+          <input name="actual_duration_min" type="number" min="0" max="600" required />
+        </label>
+        <label>Distance (km)
+          <input name="actual_distance_km" type="number" min="0" max="200" step="0.1" />
+        </label>
+        <label>Elevation (m)
+          <input name="actual_elevation_m" type="number" min="0" max="10000" />
+        </label>
+        <label>RPE (1–10)
+          <input name="rpe" type="number" min="1" max="10" value="6" />
+        </label>
+        <label>Notes
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn" value="save" type="submit">Save log</button>
+          <button class="btn secondary" value="cancel" type="submit">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/config.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
