@@ -108,3 +108,53 @@ Apply it in the Supabase SQL editor after Auth is enabled. The local MVP does no
 ## English-only sample content
 
 All UI copy, seed plans, coach replies, and documentation in this repository are in English.
+
+---
+
+## Portfolio summary
+
+**AI Training Plan Tracker** is listed on [charlenecordero.com/portfolio](https://charlenecordero.com/portfolio) under **Full-Stack Web Apps**.
+
+An adaptive multi-sport weekly training planner that adjusts the week from recent sessions, recovery, and the next goal.
+
+- **Portfolio status:** Concept
+- **Live demo:** None published yet
+- **Portfolio tags:** Web app, Training plans, Adaptive scheduling
+- **Note:** The portfolio lists this project as a concept. Any code in this repository is an early prototype or related groundwork, not a finished product.
+
+## Tech stack
+
+- Web app
+- Training plans
+- Adaptive scheduling
+
+## Usage
+
+1. Run the backend and open the frontend.
+2. Log sessions and recovery.
+3. Review the adjusted weekly plan.
+
+## Project structure
+
+Top-level files and folders:
+
+```
+.github/
+.gitignore
+README.md
+backend/
+data/
+frontend/
+pytest.ini
+requirements.txt
+supabase/
+tests/
+```
+
+## License
+
+No license file is included yet. Until one is added, all rights are reserved by the author. Ask before reusing the code or content.
+
+## Author
+
+Charlene Cordero — [charlenecordero.com](https://charlenecordero.com) · [Portfolio](https://charlenecordero.com/portfolio) · GitHub [@chainnes](https://github.com/chainnes)
